@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Resume Builder</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f3f6fa;
+    color: #333;
+  }
+
+  header {
+    text-align: center;
+    padding: 20px;
+    background: #0078ff;
+    color: white;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .form-section, .preview-section {
+    flex: 1;
+    min-width: 340px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .form-section h2 {
+    margin-bottom: 15px;
+    color: #0078ff;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 500;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  .color-theme {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .color-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    outline: 1px solid #ccc;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background: #0078ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  button:hover {
+    background: #005fc1;
+  }
+
+  /* Resume Preview */
+  .resume {
+    padding: 30px;
+    border-radius: 10px;
+    background: #ffffff;
+    background: linear-gradient(to bottom right, #ffffff, #f7f9fc);
+  }
+
+  .resume h2 {
+    color: var(--theme-color, #0078ff);
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+  }
+
+  .resume h3 {
+    margin-top: 15px;
+    color: var(--theme-color, #0078ff);
+    border-bottom: 2px solid var(--theme-color, #0078ff);
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+
+  .resume p, .resume li {
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .resume ul {
+    margin-left: 18px;
+  }
+
+  .resume hr {
+    margin: 15px 0;
+    border: 0.5px solid #ddd;
+  }
+
+  #rContact {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>🌟 Interactive Resume Builder</header>
+
+<div class="container">
+  <div class="form-section">
+    <h2>Enter Your Details</h2>
+    
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Your name" />
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Your email" />
+
+    <label>Phone</label>
+    <input type="text" id="phone" placeholder="Your number" />
+
+    <label>About You</label>
+    <textarea id="about" rows="3" placeholder="Short summary about yourself"></textarea>
+
+    <label>Skills (comma separated)</label>
+    <input type="text" id="skills" placeholder="HTML, CSS, JavaScript..." />
+
+    <label>Experience</label>
+    <textarea id="experience" rows="3" placeholder="Your past experience"></textarea>
+
+    <label>Internship Details</label>
+    <textarea id="internship" rows="3" placeholder="Your internship details"></textarea>
+
+    <label>Projects</label>
+    <textarea id="projects" rows="3" placeholder="Your project details"></textarea>
+
+    <label>Education</label>
+    <textarea id="education" rows="3" placeholder="Your education details"></textarea>
+
+    <label>Choose Color Theme</label>
+    <div class="color-theme">
+      <div class="color-btn" style="background:#0078ff" data-color="#0078ff"></div>
+      <div class="color-btn" style="background:#f44336" data-color="#f44336"></div>
+      <div class="color-btn" style="background:#4caf50" data-color="#4caf50"></div>
+      <div class="color-btn" style="background:#ff9800" data-color="#ff9800"></div>
+    </div>
+
+    <button id="downloadBtn">Download as PDF</button>
+  </div>
+
+  <div class="preview-section">
+    <div id="resumePreview" class="resume">
+      <h2 id="rName">Your Name</h2>
+      <p id="rContact">📧 yourmail@example.com | 📞 1234567890</p>
+      <hr/>
+
+      <h3>About Me</h3>
+      <p id="rAbout">Brief introduction about yourself.</p>
+
+      <h3>Skills</h3>
+      <p id="rSkills">HTML, CSS, JavaScript</p>
+
+      <h3>Experience</h3>
+      <p id="rExperience">Your experience details appear here.</p>
+
+      <h3>Internship</h3>
+      <p id="rInternship">Your internship details appear here.</p>
+
+      <h3>Projects</h3>
+      <ul id="rProjects">
+        <li>List your project details here.</li>
+      </ul>
+
+      <h3>Education</h3>
+      <p id="rEducation">Your education background appears here.</p>
+    </div>
+  </div>
+</div>
+
+<!-- jsPDF library for PDF generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+  const inputs = document.querySelectorAll("#name, #email, #phone, #about, #skills, #experience, #internship, #projects, #education");
+  const resumePreview = document.getElementById("resumePreview");
+  const colorButtons = document.querySelectorAll(".color-btn");
+
+  inputs.forEach(input => {
+    input.addEventListener("input", updateResume);
+  });
+
+  function updateResume() {
+    document.getElementById("rName").innerText = document.getElementById("name").value || "Your Name";
+    document.getElementById("rContact").innerText =
+      (document.getElementById("email").value ? "📧 " + document.getElementById("email").value : "📧 yourmail@example.com") +
+      " | " +
+      (document.getElementById("phone").value ? "📞 " + document.getElementById("phone").value : "📞 1234567890");
+
+    document.getElementById("rAbout").innerText = document.getElementById("about").value || "Brief introduction about yourself.";
+    document.getElementById("rSkills").innerText = document.getElementById("skills").value || "HTML, CSS, JavaScript";
+    document.getElementById("rExperience").innerText = document.getElementById("experience").value || "Your experience details appear here.";
+    document.getElementById("rInternship").innerText = document.getElementById("internship").value || "Your internship details appear here.";
+
+    const projectText = document.getElementById("projects").value;
+    const projectList = document.getElementById("rProjects");
+    projectList.innerHTML = "";
+    if (projectText.trim() !== "") {
+      projectText.split(",").forEach(proj => {
+        const li = document.createElement("li");
+        li.textContent = proj.trim();
+        projectList.appendChild(li);
+      });
+    } else {
+      projectList.innerHTML = "<li>List your project details here.</li>";
+    }
+
+    document.getElementById("rEducation").innerText = document.getElementById("education").value || "Your education background appears here.";
+  }
+
+  colorButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const color = btn.getAttribute("data-color");
+      resumePreview.style.setProperty("--theme-color", color);
+    });
+  });
+
+  document.getElementById("downloadBtn").addEventListener("click", () => {
+    const element = document.getElementById("resumePreview");
+    html2pdf().from(element).save("My_Resume.pdf");
+  });
+</script>
+
+</body>
+</html>
